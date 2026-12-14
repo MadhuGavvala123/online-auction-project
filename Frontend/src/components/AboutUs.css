@@ -2,7 +2,11 @@
 
 .about-us {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  padding: 70px 5%;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 56px 40px 64px;
   background: #f7f6f2;
   color: #263344;
   line-height: 1.7;

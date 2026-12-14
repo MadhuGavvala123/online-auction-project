@@ -16,9 +16,11 @@
 }
 
 .buy-container {
+    width: 100%;
     max-width: 800px;
-    margin: 30px auto;
+    margin: 40px auto;
     padding: 30px;
+    box-sizing: border-box;
     background: #ffffff;
     border-radius: 10px;
     box-shadow: 0 10px 30px rgba(20, 40, 63, 0.08);

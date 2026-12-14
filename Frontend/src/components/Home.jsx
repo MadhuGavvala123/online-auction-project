@@ -241,12 +241,7 @@ const Home = () => {
             <div className="home-container">
                 <h1 className="page-title">Available Auctions</h1>
                 
-                {user && (
-                    <div className="user-info">
-                        <p>Welcome, <span className="user-name">{user.name}</span>!</p>
-                        {isAdmin && <p className="admin-badge">Admin</p>}
-                    </div>
-                )}
+               
                 
                 {renderAuctionSection("Live Auctions", live, true)}
                 {renderAuctionSection("Upcoming Auctions", upcoming)}

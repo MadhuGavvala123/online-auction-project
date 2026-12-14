@@ -1,26 +1,31 @@
 
 /* Home Container */
 .home-container {
-    padding: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 36px 40px 48px;
+    box-sizing: border-box;
     background: #f7f6f2;
-    border-radius: 14px;
-    box-shadow: 0 8px 28px rgba(20, 40, 63, 0.07);
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 60vh;
 }
 
 /* Auction Section */
 .auction-section {
     margin-bottom: 50px;
     position: relative;
+   
 }
 
 .auction-section h2 {
     font-size: 2.2rem;
     font-weight: 700;
-    color: #14283f;
+     background-color: #14283f;
+    color: whitesmoke;
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 15px;
     position: relative;
     letter-spacing: 0.3px;
 }

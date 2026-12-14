@@ -1,19 +1,27 @@
+
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import logo from '../assets/logo.webp';
 import './Navbar.css';
 
 function Navbar() {
     const [user, setUser] = useState(null);
     const [isAdmin, setIsAdmin] = useState(false);
+
     const navigate = useNavigate();
     const location = useLocation();
 
     useEffect(() => {
         const userInfo = localStorage.getItem('user');
+
         if (userInfo) {
             const userData = JSON.parse(userInfo);
+
             setUser(userData);
-            setIsAdmin(userData.isAdmin || userData.email === 'admin@auction.com');
+            setIsAdmin(
+                userData.isAdmin ||
+                userData.email === 'admin@auction.com'
+            );
         }
     }, []);
 
@@ -21,104 +29,138 @@ function Navbar() {
         navigate('/logout');
     };
 
-    // Function to check if a link is active
     const isActive = (path) => {
         return location.pathname === path;
     };
 
+    const getLinkClass = (path) => {
+        return `nav-link ${isActive(path) ? 'nav-link-active' : ''}`;
+    };
+
     return (
         <div className="navbar-container">
-            <div className="heading">
-                <h1 className="main-title">ONLINE AUCTION SYSTEM</h1>
-                <h2 className="sub-title">Welcome To Home Page!</h2>
-            </div>
-            
+            <header className="heading">
+                <h1 className="main-title">
+                           <img src={logo}  style={{ width: '100px',height: '100px',}}
+           alt="Logo" /> ONLINE AUCTION SYSTEM
+                </h1>
+
+                <h2 className="sub-title">
+                    Welcome To Home Page!
+                </h2>
+            </header>
+
+            {/* User Information Section */}
             {user && (
                 <div className="user-info">
-                    <span>Welcome,</span>
-                    <span className="user-name">{user.name}!</span>
-                    {isAdmin && <span className="admin-badge">Admin</span>}
-                    <button onClick={handleLogout} className="logout-btn-small">Logout</button>
+                    <div className="user-details">
+                        <span>Welcome, </span>
+                        <span className="user-name">
+                            {user.name}!
+                        </span>
+
+                        {isAdmin && (
+                            <span className="admin-badge">
+                                Admin
+                            </span>
+                        )}
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="logout-btn-small"
+                    >
+                        Logout
+                    </button>
                 </div>
             )}
-            
+
+            {/* Navigation Section */}
             <nav className="nav-options">
                 <ul className="nav-list">
+
                     <li>
-                        <Link 
-                            className={`nav-link ${isActive('/home') ? 'nav-link-active' : ''}`} 
+                        <Link
                             to="/home"
+                            className={getLinkClass('/home')}
                         >
                             HOME
                         </Link>
                     </li>
+
                     {user && (
                         <>
                             <li>
-                                <Link 
-                                    className={`nav-link ${isActive('/sell') ? 'nav-link-active' : ''}`} 
+                                <Link
                                     to="/sell"
+                                    className={getLinkClass('/sell')}
                                 >
                                     SELL
                                 </Link>
                             </li>
+
                             <li>
-                                <Link 
-                                    className={`nav-link ${isActive('/viewbids') ? 'nav-link-active' : ''}`} 
+                                <Link
                                     to="/viewbids"
+                                    className={getLinkClass('/viewbids')}
                                 >
                                     VIEW ALL BIDS
                                 </Link>
                             </li>
+
                             <li>
-                                <Link 
-                                    className={`nav-link ${isActive('/winner') ? 'nav-link-active' : ''}`} 
+                                <Link
                                     to="/winner"
+                                    className={getLinkClass('/winner')}
                                 >
                                     BID WINNERS
                                 </Link>
                             </li>
                         </>
                     )}
+
                     <li>
-                        <Link 
-                            className={`nav-link ${isActive('/aboutus') ? 'nav-link-active' : ''}`} 
+                        <Link
                             to="/aboutus"
+                            className={getLinkClass('/aboutus')}
                         >
                             ABOUT US
                         </Link>
                     </li>
+
                     {!user && (
                         <>
                             <li>
-                                <Link 
-                                    className={`nav-link ${isActive('/signin') ? 'nav-link-active' : ''}`} 
+                                <Link
                                     to="/signin"
+                                    className={getLinkClass('/signin')}
                                 >
                                     SIGN IN
                                 </Link>
                             </li>
+
                             <li>
-                                <Link 
-                                    className={`nav-link ${isActive('/signup') ? 'nav-link-active' : ''}`} 
+                                <Link
                                     to="/signup"
+                                    className={getLinkClass('/signup')}
                                 >
                                     SIGN UP
                                 </Link>
                             </li>
                         </>
                     )}
+
                 </ul>
             </nav>
 
-            <footer className="footer"></footer>
+            {/* Footer Section */}
+            <footer className="footer">
+            </footer>
+
         </div>
     );
 }
 
 export default Navbar;
-
-
-
-
 

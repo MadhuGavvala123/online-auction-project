@@ -37,20 +37,32 @@
 
 
 .sign-in-cls{
-    background: linear-gradient(135deg, #FFE6F0, #F0E6FF);
-    margin: 100px auto;
-    height: 450px;
-    width: 500px;
-    border: 2px solid #A78BFA;
+    background: linear-gradient(135deg, #0b1929, #1d3854);
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    border: none;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
-    padding: 30px;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 40px 20px;
     position: relative;
     overflow: hidden;
+    box-sizing: border-box;
+}
+
+.sign-in-cls form {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    border: 1px solid #c6a15b;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+    padding: 36px 32px;
+    box-sizing: border-box;
 }
 
 /* HOME PAGE STYLING */
@@ -62,17 +74,19 @@
 }
 
 body {
-  background: linear-gradient(135deg, #FFE6F0, #F0E6FF);
-  color: #4A148C;
+  background: #f7f6f2;
+  color: #14283f;
   min-height: 100vh;
+  width: 100%;
   position: relative;
   overflow-x: hidden;
 }
 
 .home-page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 32px 40px;
   background: linear-gradient(135deg, #FFFFFF, #FFE6F0);
   border-radius: 16px;
   box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);

@@ -1,9 +1,11 @@
 
 .winner-page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    min-height: 100vh;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 36px 40px 48px;
+    box-sizing: border-box;
+    min-height: 60vh;
     background: linear-gradient(135deg, #f8f6f0 0%, #e9edf2 100%);
 }
 

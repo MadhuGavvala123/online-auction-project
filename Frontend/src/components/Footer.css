@@ -1,12 +1,15 @@
 
 /* Footer Container */
 .footer-cls {
-  border: 1px solid rgba(177, 138, 67, 0.25);
-  width: min(1300px, 95%);
-  margin: 40px auto 20px;
+  border: none;
+  border-top: 1px solid rgba(177, 138, 67, 0.35);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
   background: linear-gradient(135deg, #14283f, #1d354f);
-  border-radius: 16px;
-  padding: 35px 25px;
+  border-radius: 0;
+  padding: 35px 40px;
   font-size: 1.1rem;
   font-weight: 500;
   color: #f7f6f2;
@@ -172,9 +175,9 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .footer-cls {
-    width: 95%;
+    width: 100%;
     padding: 28px 18px;
-    margin: 30px auto 15px;
+    margin: 0;
   }
 
   .footer-cls footer p {
@@ -206,9 +209,9 @@
 
 @media (max-width: 480px) {
   .footer-cls {
-    width: 98%;
+    width: 100%;
     padding: 22px 12px;
-    border-radius: 12px;
+    border-radius: 0;
   }
 
   .footer-cls footer p {
